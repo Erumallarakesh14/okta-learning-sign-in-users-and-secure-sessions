@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -14,8 +14,8 @@
 
     <script type="text/javascript">
       // TODO: UPDATE THESE FOR YOUR OKTA TENANT
-      var baseOktaURL = BASE_OKTA_URL; // 👈 update with your Okta Org URL
-      var appClientID = REWARDS_CLIENT_ID; // 👈 update with your Rewards App Client ID
+      var baseOktaURL = 'https://integrator-4778707.okta.com/'; // 👈 update with your Okta Org URL
+      var appClientID = '0oazqw1tzk6hJkS9y697'; // 👈 update with your Rewards App Client ID
 
       var redirectURL =
         window.location.protocol +
@@ -88,12 +88,57 @@
     <hr />
     <div id="uxActiveOptions">
       <b>Functions:</b>
-      <br /><button onclick="authClient.closeSession();">
-        Close Okta Session
-      </button>
+      <br /><button id="close-session-btn">Close Okta Session</button>
       <p><a href="../index.html">Return to Portal</a></p>
     </div>
     <hr />
     <div id="content-jwt"></div>
+
+    <script type="text/javascript">
+      (function () {
+        var btn = document.getElementById('close-session-btn');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          // Prefer signOut (redirects to Okta logout endpoint), fallback to closeSession
+          if (authClient && typeof authClient.signOut === 'function') {
+            authClient
+              .signOut()
+              .then(function () {
+                window.location.href = '../index.html';
+              })
+              .catch(function (err) {
+                console.error('signOut failed', err);
+                if (typeof authClient.closeSession === 'function') {
+                  authClient
+                    .closeSession()
+                    .then(function () {
+                      window.location.href = '../index.html';
+                    })
+                    .catch(function () {
+                      window.location.href = '../index.html';
+                    });
+                } else {
+                  window.location.href = '../index.html';
+                }
+              });
+          } else if (
+            authClient &&
+            typeof authClient.closeSession === 'function'
+          ) {
+            authClient
+              .closeSession()
+              .then(function () {
+                window.location.href = '../index.html';
+              })
+              .catch(function () {
+                window.location.href = '../index.html';
+              });
+          } else {
+            window.location.href = '../index.html';
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

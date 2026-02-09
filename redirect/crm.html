@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -14,8 +14,8 @@
 
     <script type="text/javascript">
       // TODO: UPDATE THESE FOR YOUR OKTA TENANT
-      var baseOktaURL = BASE_OKTA_URL; // 👈 update with your Okta Org URL
-      var appClientID = CRM_CLIENT_ID; // 👈 update with your CRM App Client ID
+      var baseOktaURL = 'https://integrator-4778707.okta.com/'; // 👈 update with your Okta Org URL
+      var appClientID = '0oazqy7mcuKmbN0cx697'; // 👈 update with your CRM App Client ID
 
       var redirectURL =
         window.location.protocol +
@@ -88,7 +88,7 @@
     <hr />
     <div id="uxActiveOptions">
       <b>Functions:</b>
-      <br /><button onclick="authClient.closeSession();">
+      <br /><button onclick="authClient.closeSession()">
         Close Okta Session
       </button>
       <p><a href="../index.html">Return to Portal</a></p>
